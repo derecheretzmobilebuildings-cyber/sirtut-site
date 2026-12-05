@@ -253,8 +253,8 @@
       <div class="frow" style="display:none"><label for="meetPay">&#x5E1;&#x5DB;&#x5D5;&#x5DD; &#x5E9;&#x5E9;&#x5D5;&#x5DC;&#x5DD; &#x5DC;&#x5E4;&#x5D2;&#x5D9;&#x5E9;&#x5D4; (&#x20AA;)</label><input type="number" id="meetPay" min="0" step="50" style="width:120px; flex:none"></div>
       <div class="frow" style="display:none"><label for="finalPrice">&#x5E1;&#x5DB;&#x5D5;&#x5DD; &#x5E1;&#x5D5;&#x5E4;&#x5D9; (&#x20AA;)</label><input type="number" id="finalPrice" min="0" step="100" style="width:150px; flex:none"></div>
       <div class="frow"><button type="button" class="btn" id="btnQuotePdf" style="width:100%;padding:10px 12px;font-weight:700">📄 טעינת הצעת מחיר (PDF) — מילוי אוטומטי של הסקיצה</button><input type="file" id="quotePdfIn" accept="application/pdf,.pdf" style="display:none"><input type="checkbox" id="withNote" style="display:none"></div>
-      <div class="frow"><label for="siteCost">תשתיות והכנת שטח (₪ לפני מע״מ)</label><input type="number" id="siteCost" min="0" step="100" style="width:150px; flex:none" oninput="state.siteCost=this.value"></div>
-      <div class="frow"><button type="button" class="flipbtn" id="ordersBtn" style="padding:8px 14px">📦 הזמנות לספקים (פנימי)</button></div>
+      <div class="frow" style="display:none"><label for="siteCost">תשתיות והכנת שטח (₪ לפני מע״מ)</label><input type="number" id="siteCost" min="0" step="100" style="width:150px; flex:none" oninput="state.siteCost=this.value"></div>
+      <div class="frow" style="display:none"><button type="button" class="flipbtn" id="ordersBtn" style="padding:8px 14px">📦 הזמנות לספקים (פנימי)</button></div>
       <div class="hint">פרטי הלקוח משמשים לזיהוי הסקיצה בלבד ואינם מודפסים עליה.</div>
     </div>
 
@@ -294,7 +294,7 @@
       <button class="addbtn" id="addWin">+ &#x5D4;&#x5D5;&#x5E1;&#x5E3; &#x5D7;&#x5DC;&#x5D5;&#x5DF;</button>
     </div>
 
-    <div class="card">
+    <div class="card" style="display:none">
       <h3>&#x5D7;&#x5DC;&#x5D5;&#x5DF; &#x5E4;&#x5D9;&#x5E0;&#x5EA;&#x5D9; &#x5DE;&#x5D0;&#x5D5;&#x5D7;&#x5D3; <small>&#x5E4;&#x5D5;&#x5E8;&#x5E9; &#x5E2;&#x5DC; &#x5E9;&#x5E0;&#x5D9; &#x5E7;&#x5D9;&#x5E8;&#x5D5;&#x5EA; &#x5D1;&#x5DE;&#x5E4;&#x5D2;&#x5E9; 90&#xB0;</small></h3>
       <div id="cornerWinList"></div>
       <button class="addbtn" id="addCornerWin">+ &#x5D4;&#x5D5;&#x5E1;&#x5E3; &#x5D7;&#x5DC;&#x5D5;&#x5DF; &#x5E4;&#x5D9;&#x5E0;&#x5EA;&#x5D9;</button>
@@ -460,24 +460,24 @@
       <h3>&#x5DE;&#x5E4;&#x5E8;&#x5D8; &#x5DE;&#x5D1;&#x5E0;&#x5D4; &#x5D5;&#x5D4;&#x5D6;&#x5DE;&#x5E0;&#x5D4; <small>&#x5DE;&#x5E1;&#x5D5;&#x5DE;&#x5DF; &#x2713; &#x5D9;&#x5D5;&#x5E4;&#x5D9;&#x5E2; &#x5E2;&#x5DC; &#x5D4;&#x5E1;&#x5E7;&#x5D9;&#x5E6;&#x5D4;</small></h3>
       <div class="chkrow">
         <label><input type="checkbox" id="adGibsIn"> &#x5D2;&#x5D1;&#x5E1; &#x5E4;&#x5E0;&#x5D9;&#x5DE;&#x5D9;</label>
-        <label><input type="checkbox" id="adGibsOut"> &#x5D2;&#x5D1;&#x5E1; &#x5D7;&#x5D9;&#x5E6;&#x5D5;&#x5E0;&#x5D9;</label>
+        <label style="display:none"><input type="checkbox" id="adGibsOut"> &#x5D2;&#x5D1;&#x5E1; &#x5D7;&#x5D9;&#x5E6;&#x5D5;&#x5E0;&#x5D9;</label>
         <label><input type="checkbox" id="adParquet"> &#x5E4;&#x5E8;&#x5E7;&#x5D8; SPC</label>
         <label><input type="checkbox" id="adCeramic"> &#x5E7;&#x5E8;&#x5DE;&#x5D9;&#x5E7;&#x5D4;</label>
         <label><input type="checkbox" id="adShlicht"> &#x5E9;&#x5DC;&#x5D9;&#x5DB;&#x5D8; &#x5E6;&#x5D1;&#x5E2;&#x5D5;&#x5E0;&#x5D9;</label>
-        <label><input type="checkbox" id="adWheels"> &#x5D2;&#x5DC;&#x5D2;&#x5DC;&#x5D9;&#x5DD; &#x5DC;&#x5DE;&#x5D1;&#x5E0;&#x5D4; <select id="adWheelsN" title="&#x5DE;&#x5E1;&#x5E4;&#x5E8; &#x5D2;&#x5DC;&#x5D2;&#x5DC;&#x5D9;&#x5DD;" style="margin-inline-start:4px;padding:0 2px;font-size:12px;height:22px;width:42px"><option value="2">2</option><option value="4">4</option></select></label>
-        <label><input type="checkbox" id="adConnElec"> &#x5D7;&#x5D9;&#x5D1;&#x5D5;&#x5E8; &#x5D7;&#x5E9;&#x5DE;&#x5DC; &#x5DC;&#x5D0;&#x5D7;&#x5E8; &#x5DE;&#x5E1;&#x5D9;&#x5E8;&#x5D4;</label>
-        <label><input type="checkbox" id="adConnSewage"> &#x5D7;&#x5D9;&#x5D1;&#x5D5;&#x5E8; &#x5D1;&#x5D9;&#x5D5;&#x5D1; &#x5DC;&#x5D0;&#x5D7;&#x5E8; &#x5DE;&#x5E1;&#x5D9;&#x5E8;&#x5D4;</label>
-        <label><input type="checkbox" id="adConnWater"> &#x5D7;&#x5D9;&#x5D1;&#x5D5;&#x5E8; &#x5DE;&#x5D9;&#x5DD; &#x5DC;&#x5D0;&#x5D7;&#x5E8; &#x5DE;&#x5E1;&#x5D9;&#x5E8;&#x5D4;</label>
+        <label style="display:none"><input type="checkbox" id="adWheels"> &#x5D2;&#x5DC;&#x5D2;&#x5DC;&#x5D9;&#x5DD; &#x5DC;&#x5DE;&#x5D1;&#x5E0;&#x5D4; <select id="adWheelsN" title="&#x5DE;&#x5E1;&#x5E4;&#x5E8; &#x5D2;&#x5DC;&#x5D2;&#x5DC;&#x5D9;&#x5DD;" style="margin-inline-start:4px;padding:0 2px;font-size:12px;height:22px;width:42px"><option value="2">2</option><option value="4">4</option></select></label>
+        <label style="display:none"><input type="checkbox" id="adConnElec"> &#x5D7;&#x5D9;&#x5D1;&#x5D5;&#x5E8; &#x5D7;&#x5E9;&#x5DE;&#x5DC; &#x5DC;&#x5D0;&#x5D7;&#x5E8; &#x5DE;&#x5E1;&#x5D9;&#x5E8;&#x5D4;</label>
+        <label style="display:none"><input type="checkbox" id="adConnSewage"> &#x5D7;&#x5D9;&#x5D1;&#x5D5;&#x5E8; &#x5D1;&#x5D9;&#x5D5;&#x5D1; &#x5DC;&#x5D0;&#x5D7;&#x5E8; &#x5DE;&#x5E1;&#x5D9;&#x5E8;&#x5D4;</label>
+        <label style="display:none"><input type="checkbox" id="adConnWater"> &#x5D7;&#x5D9;&#x5D1;&#x5D5;&#x5E8; &#x5DE;&#x5D9;&#x5DD; &#x5DC;&#x5D0;&#x5D7;&#x5E8; &#x5DE;&#x5E1;&#x5D9;&#x5E8;&#x5D4;</label>
       
-      <label><input type="checkbox" id="adGroundPrep"> הכנת קרקע</label></div>
+      <label style="display:none"><input type="checkbox" id="adGroundPrep"> הכנת קרקע</label></div>
       <div class="hint">&#x5DB;&#x5DC; &#x5E9;&#x5D0;&#x5E8; &#x5DE;&#x5D4; &#x5E9;&#x5DE;&#x5E1;&#x5D5;&#x5DE;&#x5DF; &#x5D1;&#x5E1;&#x5E7;&#x5D9;&#x5E6;&#x5D4; (&#x5E9;&#x5D9;&#x5E8;&#x5D5;&#x5EA;&#x5D9;&#x5DD;, &#x5DE;&#x5D8;&#x5D1;&#x5D7;&#x5D5;&#x5DF;, &#x5DE;&#x5D6;&#x5D2;&#x5E0;&#x5D9;&#x5DD;, &#x5D7;&#x5DC;&#x5D5;&#x5E0;&#x5D5;&#x5EA;, &#x5D7;&#x5E9;&#x5DE;&#x5DC;, &#x5DE;&#x5D9;&#x5DD;...) &#x5E0;&#x5DB;&#x5E0;&#x5E1; &#x5D0;&#x5D5;&#x5D8;&#x5D5;&#x5DE;&#x5D8;&#x5D9;&#x5EA; &#x5DC;&#x5E8;&#x5E9;&#x5D9;&#x5DE;&#x5D4; &#x5E2;&#x5DC; &#x5D4;&#x5E1;&#x5E7;&#x5D9;&#x5E6;&#x5D4; &#x5D5;&#x5DC;&#x5E1;&#x5E4;&#x5D7; &#x5D4;&#x5D4;&#x5E1;&#x5DB;&#x5DD; &#x2014; &#x5D7;&#x5D5;&#x5E5; &#x5DE;&#x5E8;&#x5D9;&#x5D4;&#x5D5;&#x5D8; &#x5DC;&#x5D4;&#x5DE;&#x5D7;&#x5E9;&#x5D4;.</div>
-      <div class="item" id="towRow" style="margin-top:8px">
+      <div class="item" id="towRow" style="display:none">
         <label style="display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer;white-space:nowrap"><input type="checkbox" id="towShow"> &#x5D5;&#x5D5; &#x5D2;&#x5E8;&#x5D9;&#x5E8;&#x5D4;</label>
         <span class="sl">&#x5E7;&#x5D9;&#x5E8;</span>
         <select id="towWall"><option value="left">&#x5E7;&#x5D9;&#x5E8; &#x5E9;&#x5DE;&#x5D0;&#x5DC;&#x5D9;</option><option value="right">&#x5E7;&#x5D9;&#x5E8; &#x5D9;&#x5DE;&#x5E0;&#x5D9;</option></select>
         <span class="sl">&#x5DE;&#x5D9;&#x5E7;&#x5D5;&#x5DD;</span><input type="number" id="towOff" step="0.05">
       </div>
-      <div class="hint">&#x5D5;&#x5D5; &#x5D4;&#x5D2;&#x5E8;&#x5D9;&#x5E8;&#x5D4; &#x5DE;&#x5D5;&#x5E6;&#x5D1; &#x5E8;&#x5E7; &#x5E2;&#x5DC; &#x5E7;&#x5D9;&#x5E8; &#x5D1;&#x5E6;&#x5D3; &#x5D4;&#x5E8;&#x5D5;&#x5D7;&#x5D1; &#x5E9;&#x5DC; &#x5D4;&#x5DE;&#x5D1;&#x5E0;&#x5D4;, &#x5D1;&#x5D0;&#x5D5;&#x5E8;&#x5DA; &#x5D9;&#x5E6;&#x5D9;&#x5D0;&#x5D4; &#x5E7;&#x5D1;&#x5D5;&#x5E2; &#x5E9;&#x5DC; 10 &#x5E1;&#x5F4;&#x5DE;.</div>
+      <div class="hint" style="display:none">&#x5D5;&#x5D5; &#x5D4;&#x5D2;&#x5E8;&#x5D9;&#x5E8;&#x5D4; &#x5DE;&#x5D5;&#x5E6;&#x5D1; &#x5E8;&#x5E7; &#x5E2;&#x5DC; &#x5E7;&#x5D9;&#x5E8; &#x5D1;&#x5E6;&#x5D3; &#x5D4;&#x5E8;&#x5D5;&#x5D7;&#x5D1; &#x5E9;&#x5DC; &#x5D4;&#x5DE;&#x5D1;&#x5E0;&#x5D4;, &#x5D1;&#x5D0;&#x5D5;&#x5E8;&#x5DA; &#x5D9;&#x5E6;&#x5D9;&#x5D0;&#x5D4; &#x5E7;&#x5D1;&#x5D5;&#x5E2; &#x5E9;&#x5DC; 10 &#x5E1;&#x5F4;&#x5DE;.</div>
       <div id="adFreeList" style="margin-top:8px"></div>
       <button class="addbtn" id="addAdFree">+ &#x5D4;&#x5D5;&#x5E1;&#x5E3; &#x5EA;&#x5D5;&#x5E1;&#x5E4;&#x5EA; &#x5D1;&#x5DB;&#x5EA;&#x5D1; &#x5D7;&#x5D5;&#x5E4;&#x5E9;&#x5D9;</button>
       <div class="hint">כל תוספת שנכתבת כאן מקבלת ✓ משלה ברשימה שעל הסקיצה.</div>
@@ -544,7 +544,7 @@
       </div>
       <input type="file" id="fileLoad" accept=".json,application/json,.pdf,application/pdf" style="display:none">
       <div class="mini">
-        <button class="btn" id="btnReset">&#x5D8;&#x5E2;&#x5D9;&#x5E0;&#x5EA; &#x5D4;&#x5D3;&#x5D5;&#x5D2;&#x5DE;&#x5D4; 4&#xD7;12</button>
+        <button class="btn" id="btnReset" style="display:none">&#x5D8;&#x5E2;&#x5D9;&#x5E0;&#x5EA; &#x5D4;&#x5D3;&#x5D5;&#x5D2;&#x5DE;&#x5D4; 4&#xD7;12</button>
         <button class="btn" id="btnNew">&#x5DE;&#x5D1;&#x5E0;&#x5D4; &#x5E0;&#x5E7;&#x5D9; &#x5D7;&#x5D3;&#x5E9;</button>
       </div>
       <div id="msg"></div>
@@ -737,7 +737,7 @@ const FURN_SIZE = {bedD:[1.4,1.9], bedS:[0.9,1.9], closet:[1.2,0.6], tableRect:[
 
 const EXAMPLE = {
   planName:'\u05E1\u05E7\u05D9\u05E6\u05EA \u05DE\u05D1\u05E0\u05D4 4\u00D712', bizName:'\u05D3\u05E8\u05DA \u05D0\u05E8\u05E5 \u05DE\u05D1\u05E0\u05D9\u05DD \u05D9\u05D1\u05D9\u05DC\u05D9\u05DD',
-  L:12, W:4, showDims:true, step:1, tOut:0.05, tIn:0.05, H:2.5, showIso:true, showInt:true, panelType:'kalkar', panelThick:5,
+  L:12, W:4, showDims:true, step:1, tOut:0.05, tIn:0.05, H:3, showIso:true, showInt:true, panelType:'kalkar', panelThick:5,
   wins:[
     {wall:'top',    off:1.50, w:1.0, h:1.0, sill:0.9, shutter:'elec'},
     {wall:'top',    off:10.25, w:1.0, h:1.0, sill:0.9, shutter:'elec'},
@@ -770,7 +770,7 @@ function cleanState(L,W,step){
   const t=0.05;
   return {
     planName:'\u05E1\u05E7\u05D9\u05E6\u05EA \u05DE\u05D1\u05E0\u05D4 '+W+'\u00D7'+L, bizName:'\u05D3\u05E8\u05DA \u05D0\u05E8\u05E5 \u05DE\u05D1\u05E0\u05D9\u05DD \u05D9\u05D1\u05D9\u05DC\u05D9\u05DD',
-    L, W, showDims:true, step:step||1, tOut:0.05, tIn:0.05, H:2.5, showIso:true, showInt:true, panelType:'kalkar', panelThick:5,
+    L, W, showDims:true, step:step||1, tOut:0.05, tIn:0.05, H:3, showIso:true, showInt:true, panelType:'kalkar', panelThick:5,
     wins:[], parts:[], rooms:[], notes:[], cornerWins:[], notches:[],
     customer:'', custId:'', phone:'', address:'', quoteNo:'', agreeNotes:'', meetPay:'', finalPrice:'', addonsFreeList:[],
     doors:[ {wall:'bottom', off:Math.round((L/2-0.45)*100)/100, w:0.9, hinge:'R', type:'swing', material:'pladelet'} ],
@@ -2587,7 +2587,7 @@ function syncInputs(){
   $('inpT').value=Math.round((state.tOut||0.05)*100);
   $('panelType').value=state.panelType||'kalkar';
   $('panelThick').value=String(state.panelThick||5);
-  $('inpH').value=state.H||2.5;
+  $('inpH').value=state.H||3;
   $('optDims').checked=state.showDims;
   $('optIso').checked=state.showIso!==false;
   $('optInt').checked=state.showInt!==false;
@@ -3172,7 +3172,7 @@ function bindPanel(){
     state.tOut=v; state.tIn=v;
     afterChange();
   });
-  $('inpH').addEventListener('change', e=>{ state.H=r2(clamp(+e.target.value||2.5,2.2,3.5)); syncInputs(); render(); });
+  $('inpH').addEventListener('change', e=>{ state.H=r2(clamp(+e.target.value||3,2.2,3.5)); syncInputs(); render(); });
   $('panelType').addEventListener('change', e=>{ state.panelType=e.target.value; render(); });
   $('panelThick').addEventListener('change', e=>{ state.panelThick=+e.target.value||5; render(); });
   $('optDims').addEventListener('input', e=>{ state.showDims=e.target.checked; render(); });
@@ -5814,7 +5814,7 @@ function autoPriceCalc(){
     const B=window.DE_BOM?DE_BOM.mat({am:a,W:W,L:L,finish:'premium',floor:ad.ceramic?'ceramic':'spc'}):null,G=g=>DE_BOM.grpSum(B,g);
     let c=B?G('shell')+3000*Math.max(1,(state.doors||[]).length):(mq(a,4810,8567)+mq(a,1750,4130)+mq(a,500,1500)+2*L*60+mq(a,1400,3200)+1500+400)*w+per*3*70*w+3000*Math.max(1,(state.doors||[]).length);
     if(ad.gibsIn)c+=B?G('gyp'):(Math.ceil((per*3+a)/2.88)*50+mq(a,1760,3300)+mq(a,600,1000)+mq(a,640,960))*w;
-    if(ad.gibsOut)c+=B?G('shlicht'):Math.ceil(per*3/10)*245*w;
+    if(ad.gibsOut||ad.shlicht)c+=B?G('shlicht'):Math.ceil(per*3/10)*245*w;
     c+=B?G('floor'):(ad.ceramic?a*250*w:mq(a,2138,5344)*w);
     (state.wins||[]).forEach(x=>{c+=x.shutter==='elec'?2900:2300;}); c+=(state.cornerWins||[]).length*2300;
     const wet=state.bath&&state.bath.show,kit=state.kitchen&&state.kitchen.show;
@@ -5852,7 +5852,7 @@ function sirtutItems(){
     const grp=k=>{let w=0;const ds=B.filter(x=>x.grp===k).map(x=>{w+=x.sum;return D(x.name,x.q,x.unit,x.p,x.sup,WU[x.unit]?Math.ceil(x.q*1.1):x.q);});if(w>0)ds.push(['פחת וחיתוכים 10%',0,'',0,w*0.1,'']);return ds;};
     item('mat','מבנה פאנל מבודד חום וקור — שלד, קירות, גג ורצפה'+tag,grp('shell').concat([D('דלת כניסה מותקנת',Math.max(1,(state.doors||[]).length),'יח׳',3000,'doors')]));
     if(ad.gibsIn)item('mat','גמר גבס פנימי · '+Math.round(pm*3+a)+' מ״ר קירות ותקרה'+tag,grp('gyp'));
-    if(ad.gibsOut)item('mat','שליכט צבעוני חיצוני · '+fm(pm)+' מ׳ היקף קירות'+tag,grp('shlicht'));
+    if(ad.gibsOut||ad.shlicht)item('mat','שליכט צבעוני חיצוני · '+fm(pm)+' מ׳ היקף קירות'+tag,grp('shlicht'));
     item('mat',(ad.ceramic?'רצפת קרמיקה':'רצפת פרקט SPC עמיד למים')+tag,grp('floor'));
     item('mat','ארון חשמל וכ־'+Math.ceil(a/3)+' שקעים'+tag,grp('elec'));
     const we=(state.wins||[]).filter(x=>x.shutter==='elec').length,wm=(state.wins||[]).length-we+(state.cornerWins||[]).length;
@@ -7125,7 +7125,7 @@ document.addEventListener('change',e=>{if(e.target&&e.target.id==='quotePdfIn'&&
     p.customer=q.nm||'';p.phone=q.ph||'';p.address=q.ad||'';p.quoteNo=q.ref||'';p.meetPay='1500';p.siteCost=(+q.site>0)?String(Math.round(+q.site)):'';p.finalPrice=q.price?String(Math.round(+q.price)):'';
     p.acs=[];for(let j=0;j<(+f.ac||0);j++)p.acs.push({wall:'top',off:Math.min(L-1,0.5+j*1.5),w:0.9,side:'R',prepOnly:false});
     if(f.mm){p.mamad=true;p.mamadThick=MAMAD_WALL_T;p.wins=[];p.parts=[];p.bath.show=false;p.kitchen.show=false;p.addons={};return p;}
-    p.addons={gibsIn:!!f.gi,gibsOut:!!f.go,ceramic:!!f.ce,parquet:!f.ce};
+    p.addons={gibsIn:!!f.gi,gibsOut:false,shlicht:!!f.go,ceramic:!!f.ce,parquet:!f.ce};
     const nw=(+f.wn||0)+(+f.we||0),top=Math.ceil(nw/2),bot=nw-top;let ei=+f.we||0;p.wins=[];
     const spread=(wall,cnt,avoidMid)=>{for(let j=0;j<cnt;j++){let off=avoidMid?(j%2?L-1.4:0.4):(L/(cnt+1))*(j+1)-0.5;off=Math.max(0.2,Math.min(L-1.2,Math.round(off*100)/100));p.wins.push({wall:wall,off:off,w:1.0,h:1.0,sill:0.9,shutter:(ei-->0)?'elec':''});}};
     spread('top',top,false);spread('bottom',bot,true);
