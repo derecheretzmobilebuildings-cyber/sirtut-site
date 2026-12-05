@@ -4352,6 +4352,14 @@ notchesOf().forEach((n,ni)=>{
       pdAll += `<g data-drag="${d.k<0?'pdoor:'+pi:'pxdoor:'+pi+'_'+d.k}">${pd}</g>`;
     });
     S += `<g data-drag="part:${pi}">${ps}${pdAll}</g>`;
+    /* קיר חלקי: אורך ועובי כתובים ליד הקיר, כדי שהבונה לא יטעה */
+    { const _full=(p.dir==='h'?L:W)-2*T_OUT, _len=pb-pa;
+      if(_len<_full-0.02){ const _cm=Math.round(_len*100), _tk=Math.round((p.mamad?MAMAD_WALL_T:(p.t||T_IN))*100), _mx=(pa+pb)/2;
+        const _lbl=`קיר ${_cm} ס״מ · עובי ${_tk}`;
+        S += p.dir==='h'
+          ? `<text x="${f3(_mx)}" y="${f3(p.x-0.2)}" font-size="0.2" font-weight="700" fill="#b45309" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="0.06">${_lbl}</text>`
+          : `<text x="${f3(p.x+0.3)}" y="${f3(_mx)}" font-size="0.2" font-weight="700" fill="#b45309" text-anchor="middle" dominant-baseline="middle" paint-order="stroke" stroke="#fff" stroke-width="0.06" transform="rotate(-90 ${f3(p.x+0.3)} ${f3(_mx)})">${_lbl}</text>`;
+      } }
     /* ידיות קצה לקיצור/הארכת המחיצה בגרירה */
     if(!forExport){
       const hs=0.16;
@@ -5136,7 +5144,7 @@ notchesOf().forEach((n,ni)=>{
     const nmT=esc(curModuleLabel), nMods=canvas.modules.length;
     const ttl = /^מבנה \d+$/.test(curModuleLabel) ? nmT+' מתוך '+nMods : nmT+' (מבנה '+(modIdxT+1)+' מתוך '+nMods+')';
     D += rtlText(L,-1.82-hdrExtra,ttl,f3(0.46*tk),'#111','700');
-    const dimsTxt=`רוחב ${fmt(W)} מ׳ × אורך ${fmt(L)} מ׳ · ${netArea(state).toFixed(1)} מ״ר · משקל משוער ${weightTonsStr()}`;
+    const dimsTxt=`רוחב ${fmt(W)} מ׳ × אורך ${fmt(L)} מ׳ × גובה ${fmt(state.H||3)} מ׳ · ${netArea(state).toFixed(1)} מ״ר · משקל משוער ${weightTonsStr()}`;
     const ctxTxt='תוכנית: '+esc(state.planName||'סקיצת מבנה')+(state.bizName? ' · '+esc(state.bizName):'')+' · '+dateStr;
     D += rtlText(L,-1.44-hdrExtra,dimsTxt,f3(0.3*tk),'#333','600');
     D += rtlText(L,-1.44,ctxTxt,f3(0.23*tk),'#777');
@@ -5144,7 +5152,7 @@ notchesOf().forEach((n,ni)=>{
   } else {
     D += rtlText(L,-1.82,(curModuleLabel?curModuleLabel+' — ':'')+esc(state.planName||'סקיצת מבנה'),f3(0.46*tk),'#111','700');
     const sub=(state.bizName? esc(state.bizName)+' · ':'')+
-    `\u05E8\u05D5\u05D7\u05D1 ${fmt(W)} \u05DE\u05F3 \u00D7 \u05D0\u05D5\u05E8\u05DA ${fmt(L)} \u05DE\u05F3 \u00B7 ${netArea(state).toFixed(1)} \u05DE\u05F4\u05E8 \u00B7 \u05DE\u05E9\u05E7\u05DC \u05DE\u05E9\u05D5\u05E2\u05E8 ${weightTonsStr()} \u00B7 ${dateStr}`;
+    `\u05E8\u05D5\u05D7\u05D1 ${fmt(W)} \u05DE\u05F3 \u00D7 \u05D0\u05D5\u05E8\u05DA ${fmt(L)} \u05DE\u05F3 \u00D7 גובה ${fmt(state.H||3)} \u05DE\u05F3 \u00B7 ${netArea(state).toFixed(1)} \u05DE\u05F4\u05E8 \u00B7 \u05DE\u05E9\u05E7\u05DC \u05DE\u05E9\u05D5\u05E2\u05E8 ${weightTonsStr()} \u00B7 ${dateStr}`;
     D += rtlText(L,-1.44,sub,f3(0.25*tk),'#555');
   }
   /* \u05E4\u05E8\u05D8\u05D9 \u05D4\u05DC\u05E7\u05D5\u05D7 \u05DC\u05D0 \u05DE\u05D5\u05D3\u05E4\u05E1\u05D9\u05DD \u05E2\u05DC \u05D4\u05E1\u05E7\u05D9\u05E6\u05D4 \u2014 \u05D4\u05DD \u05E0\u05DB\u05E0\u05E1\u05D9\u05DD \u05E8\u05E7 \u05DC\u05E1\u05E4\u05D7 \u05D4\u05D4\u05E1\u05DB\u05DD */
@@ -6687,6 +6695,21 @@ function svgPoint(e){
 }
 let dragCtx=null;
 let lastActiveWorld=null;
+/* חלונית מספרים בזמן גרירה — מרחקים ואורכים בס״מ */
+function showDragTip(id,cx,cy){
+  let el=document.getElementById('dragTip');
+  if(!el){ el=document.createElement('div'); el.id='dragTip'; el.style.cssText='position:fixed;z-index:99999;pointer-events:none;background:#0f2742;color:#fff;font:700 13px/1.5 Assistant,Arial,sans-serif;padding:6px 10px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap;direction:rtl'; document.body.appendChild(el); }
+  const cm=v=>Math.round(v*100)+' ס״מ', [kind,idx]=id.split(':'), L=state.L, W=state.W; let t='';
+  if(kind==='part'||kind==='partA'||kind==='partB'){ const p=state.parts[+idx]; if(p){ const [a,b]=partSpan(p), full=(p.dir==='h'?L:W);
+    t=(p.dir==='h'?'מרחק מלמעלה ':'מרחק משמאל ')+cm(p.x)+' · אורך הקיר '+cm(b-a)+' · מ־'+cm(a)+' עד '+cm(b)+(b-a<full-2*T_OUT-0.02?' · עד הקיר: '+cm(full-b):''); } }
+  else if(kind==='furn'||kind==='room'||kind==='note'||kind==='noteT'){ const it=(kind==='furn'?state.furn:kind==='room'?state.rooms:state.notes)[+idx]; if(it){ const x=kind==='noteT'?it.tx:it.x, y=kind==='noteT'?it.ty:it.y; t='משמאל '+cm(x)+' · מלמעלה '+cm(y); } }
+  else if(kind==='bath') t='יחידת שירותים · מתחילת הקיר '+cm(state.bath.x);
+  else if(kind==='kit') t='מטבחון · מתחילת הקיר '+cm(state.kitchen.off)+' · אורך '+cm(state.kitchen.len||1.4);
+  else { const lists={win:state.wins,door:state.doors,ac:state.acs,cond:state.conds,sock:state.socks,water:state.waters}; const it=lists[kind]&&lists[kind][+idx];
+    if(it){ const wl=(it.wall==='top'||it.wall==='bottom')?L:W, w=+it.w||0; t='מתחילת הקיר '+cm(it.off)+(w?' · רוחב '+cm(w)+' · עד סוף הקיר '+cm(wl-it.off-w):''); } }
+  if(!t){ el.style.display='none'; return; }
+  el.textContent=t; el.style.display='block'; const _w=el.offsetWidth; el.style.left=Math.max(6,Math.min(window.innerWidth-_w-6, cx-_w/2))+'px'; el.style.top=(cy+22)+'px';
+}
 function dragCapture(id){
   const [kind, idx]=id.split(':');
   if(kind==='win'){ const it=state.wins[+idx]; return it?{o:it.off}:null; }
@@ -6873,9 +6896,10 @@ function dragApply(id, v, dx, dy){
     dragCtx.moved = true;
     dragApply(dragCtx.id, dragCtx.vals, p.x-dragCtx.p0.x, p.y-dragCtx.p0.y);
     clampAll(); render();
+    try{ showDragTip(dragCtx.id, e.clientX, e.clientY); }catch(err){}
     e.preventDefault();
   });
-  const endDrag=()=>{ if(!dragCtx) return; const [dkind,didx]=dragCtx.id.split(':'); const moved=dragCtx.moved; dragCtx=null; if(dkind==='mod' && moved){ snapModuleToNeighbors(+didx); cascadeFrom(+didx); } afterChange(); if(!moved) setTimeout(()=>focusRowFor(dkind, didx), 60); };
+  const endDrag=()=>{ try{ const _t=document.getElementById('dragTip'); if(_t) _t.style.display='none'; }catch(err){} if(!dragCtx) return; const [dkind,didx]=dragCtx.id.split(':'); const moved=dragCtx.moved; dragCtx=null; if(dkind==='mod' && moved){ snapModuleToNeighbors(+didx); cascadeFrom(+didx); } afterChange(); if(!moved) setTimeout(()=>focusRowFor(dkind, didx), 60); };
   host.addEventListener('pointerup', endDrag);
   host.addEventListener('pointercancel', endDrag);
 }
