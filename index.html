@@ -7112,15 +7112,17 @@ document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.targ
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='quotePdfIn'&&e.target.files&&e.target.files[0])importQuotePdf(e.target.files[0]);});
 
 (function importFromQuote(qIn){
-  window.__importQuote=importFromQuote;let q=qIn||null;if(!q){const m=(location.hash||'').match(/[#&]q=([^&]+)/);if(!m)return;
-  try{q=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))));}catch(e){return;}}
+  window.__importQuote=importFromQuote;let q=qIn||null;if(!q){let b64=null;const m=(location.hash||'').match(/[#&]q=([^&]+)/),mk=(location.hash||'').match(/[#&]k=([A-Za-z0-9_\-]+)/);
+  if(m)b64=m[1];else if(mk){try{b64=_skDec(mk[1]);}catch(e){}}
+  if(!b64)return;
+  try{q=JSON.parse(decodeURIComponent(escape(atob(b64.replace(/-/g,'+').replace(/_/g,'/')))));}catch(e){return;}}
   if(!q)return;
   /* q.mods = כל היחידות: g = מספר המבנה (יחידות עם אותו g מחוברות), mm = ממ״ד, tr = עלות הובלה מההצעה */
   const mods=(Array.isArray(q.mods)&&q.mods.length)?q.mods:[q];
   if(!mods.every(f=>f&&+f.L>0&&+f.W>0))return;
   const t=0.05,qpp=(q.pp&&(+q.pp.m+ +q.pp.w+ +(q.pp.t||0)+ +q.pp.p)>0)?{m:+q.pp.m||0,w:+q.pp.w||0,t:+q.pp.t||0,p:+q.pp.p||0,price:Math.round(+q.price||0)}:null;
   const nB=new Set(mods.filter(f=>!f.mm).map(f=>+f.g||0)).size,nM=mods.filter(f=>f.mm).length;
-  const mk=f=>{const L=+f.L,W=+f.W,p=cleanState(L,W,1);
+  const mk=f=>{const L=+f.L,W=+f.W,p=cleanState(L,W,1);if(!f.mm){const _r=Math.max(1,+f.rooms||1),_seg=L/_r,_do=_r>1?Math.min(_seg-1.1,Math.max(1.6,_seg/2-0.45)):L/2-0.45;p.doors=[{wall:'bottom',off:Math.round(_do*100)/100,w:0.9,hinge:'R',type:'swing',material:'pladelet'}];}
     p.planName=mods.length>1?('סקיצת פרויקט · '+(nB?nB+(nB>1?' מבנים':' מבנה'):'')+(nM?(nB?' + ':'')+(nM>1?nM+' ממ״דים':'ממ״ד'):'')+(q.ref?' · הצעה '+q.ref:'')):('סקיצת מבנה '+W+'×'+L+(q.ref?' · הצעה '+q.ref:''));
     p.grp=+f.g||0;p.trCost=(+f.tr>0)?Math.round(+f.tr):0;p.qpp=qpp;
     p.customer=q.nm||'';p.phone=q.ph||'';p.address=q.ad||'';p.quoteNo=q.ref||'';p.meetPay='1500';p.siteCost=(+q.site>0)?String(Math.round(+q.site)):'';p.finalPrice=q.price?String(Math.round(+q.price)):'';
@@ -7128,7 +7130,7 @@ document.addEventListener('change',e=>{if(e.target&&e.target.id==='quotePdfIn'&&
     if(f.mm){p.mamad=true;p.mamadThick=MAMAD_WALL_T;p.wins=[];p.parts=[];p.bath.show=false;p.kitchen.show=false;p.addons={};return p;}
     p.addons={gibsIn:!!f.gi,gibsOut:false,shlicht:!!f.go,ceramic:!!f.ce,parquet:!f.ce};
     const nw=(+f.wn||0)+(+f.we||0),top=Math.ceil(nw/2),bot=nw-top;let ei=+f.we||0;p.wins=[];
-    const spread=(wall,cnt,avoidMid)=>{for(let j=0;j<cnt;j++){let off=avoidMid?(j%2?L-1.4:0.4):(L/(cnt+1))*(j+1)-0.5;off=Math.max(0.2,Math.min(L-1.2,Math.round(off*100)/100));p.wins.push({wall:wall,off:off,w:1.0,h:1.0,sill:0.9,shutter:(ei-->0)?'elec':''});}};
+    const _rr=Math.max(1,+f.rooms||1);const spread=(wall,cnt,avoidMid)=>{for(let j=0;j<cnt;j++){let off=avoidMid?(j%2?L-1.4:0.4):(_rr>1&&j<_rr-1?L*(j+1)/_rr+0.4:(L/(cnt+1))*(j+1)-0.5);off=Math.max(0.2,Math.min(L-1.2,Math.round(off*100)/100));p.wins.push({wall:wall,off:off,w:1.0,h:1.0,sill:0.9,shutter:(ei-->0)?'elec':''});}};
     spread('top',top,false);spread('bottom',bot,true);
     p.bath.show=!!f.wet;p.kitchen.show=!!f.kit;if(f.kit)p.kitchen.len=+f.km||1.4;
     p.parts=[];const rooms=+f.rooms||1;for(let j=1;j<rooms;j++){const x=Math.round(L*j/rooms*100)/100;p.parts.push({x:x,doorOff:Math.max(0.02,Math.round(((W-2*t)-0.8)/2*100)/100),doorW:0.8,swing:'R',dir:'v',from:0,to:0,doorType:'swing'});}
