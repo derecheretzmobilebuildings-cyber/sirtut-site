@@ -773,7 +773,7 @@ function cleanState(L,W,step){
     L, W, showDims:true, step:step||1, tOut:0.05, tIn:0.05, H:3, showIso:true, showInt:true, panelType:'kalkar', panelThick:5,
     wins:[], parts:[], rooms:[], notes:[], cornerWins:[], notches:[],
     customer:'', custId:'', phone:'', address:'', quoteNo:'', agreeNotes:'', meetPay:'', finalPrice:'', addonsFreeList:[],
-    doors:[ {wall:'bottom', off:Math.round((L/2-0.45)*100)/100, w:0.9, hinge:'R', type:'swing', material:'pladelet'} ],
+    doors:[],
     bath:{show:false, attach:'top', x:Math.max(t, L-t-1.5), w:1.5, d:1.4, flip:false, doorOff:0.06, arr:0, doorWall:'front', doorFlip:true, showerShape:'square', shW:0.8, shD:0.8, snkLen:60},
     furn:[],
     kitchen:{show:false, wall:'top', off:t, len:1.4, depth:0.6, legOn:false, legLen:0.9, legSide:'end', bathSide:'L'},
@@ -7086,6 +7086,7 @@ render();
 (function restoreDraft(){
   let d=null; try{ d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null'); }catch(e){}
   if(!d || !d.plan) return;
+  return; /* דוד: המערכת נפתחת תמיד במבנה 3×6 ריק (שמירה/פתיחה ידנית בכפתורים) */
   try{
     loadPlanObject(d.plan);
     const when=new Date(d.t||Date.now());
